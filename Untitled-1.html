@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Colegio MEZE | Educación en Línea</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<div id="progress"></div>
+
+<nav class="navbar">
+  <div class="container nav-content">
+    <div class="brand-box">
+      <img src="251 sin título_20260205194210.png" class="logo" alt="Colegio MEZE">
+      <span class="brand-text">Colegio MEZE</span>
+    </div>
+
+    <div style="display:flex; gap:12px; align-items:center;">
+      <a href="javascript:void(0)" onclick="abrirCitas()" class="btn-cta">Inscribirse</a>
+      <button class="btn-theme" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Encuentra la mejor<br>educación en línea para ti</h1>
+    <p>
+      Educación en línea con acompañamiento docente,
+      horarios flexibles y atención personalizada desde casa.
+    </p>
+    <div class="hero-actions">
+      <a href="#horarios" class="btn-main">Ver horarios</a>
+      <a href="#niveles" class="btn-outline">Niveles educativos</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1523580846011-d3a5bc25702b">
+  </div>
+</section>
+
+<section class="section">
+  <h2>Propósito de Nuestra Escuela</h2>
+  <p class="center">
+    En Colegio MEZE Educación en Línea buscamos formar personas
+    independientes, responsables y con un profundo compromiso con
+    su comunidad y familia.
+  </p>
+</section>
+
+<section class="section soft">
+  <h2>Nuestra comunidad</h2>
+  <p class="center">
+    Somos una familia educativa en línea que acompaña a estudiantes
+    desde preescolar hasta bachillerato.
+  </p>
+</section>
+
+<section id="horarios" class="section">
+  <h2>Horarios Académicos</h2>
+  <div class="cards">
+    <div class="card pre"><h3>Turno Matutino</h3><p>8:00 – 12:30</p></div>
+    <div class="card pri"><h3>Turno Intermedio</h3><p>9:00 – 13:00</p></div>
+    <div class="card sec"><h3>Turno Vespertino</h3><p>10:30 – 12:30</p></div>
+  </div>
+</section>
+
+<section id="niveles" class="section soft">
+  <h2>Niveles Educativos</h2>
+  <div class="cards">
+
+    <div class="card pre">
+      <div class="nivel-img">
+        <img src="https://images.unsplash.com/photo-1607453998774-d533f65dac99">
+      </div>
+      <h3>Preescolar</h3>
+      <p>Etapa de exploración y aprendizaje inicial</p>
+    </div>
+
+    <div class="card pri">
+      <div class="nivel-img">
+        <img src="https://www.coldelvalle.edu.mx/wp-content/uploads/2022/06/8-ventajas-de-la-educacion-en-linea-min-scaled.jpg">
+      </div>
+      <h3>Primaria</h3>
+      <p>Formación básica con lectura y escritura</p>
+    </div>
+
+    <div class="card sec">
+      <div class="nivel-img">
+        <img src="https://www.coldelvalle.edu.mx/wp-content/uploads/2021/07/como-aprenden-los-alumnos-de-secundaria.jpg">
+      </div>
+      <h3>Secundaria</h3>
+      <p>Fortalecimiento académico y social</p>
+    </div>
+
+    <div class="card bac">
+      <div class="nivel-img">
+        <img src="https://noticias.imer.mx/wp-content/uploads/2022/01/jeswin-thomas-hgJu2ykh4E-unsplash-scaled.jpg">
+      </div>
+      <h3>Bachillerato</h3>
+      <p>Preparación para estudios superiores</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="citas" class="section citas-overlay">
+  <span class="back-arrow" onclick="cerrarCitas()">←</span>
+
+  <div class="citas-box">
+    <h2>Agenda tu cita</h2>
+    <form class="form">
+      <input class="form-control mb-3" placeholder="Nombre completo" required>
+      <input class="form-control mb-3" placeholder="Teléfono" required>
+      <input class="form-control mb-3" type="date" required>
+      <button type="submit">Enviar solicitud</button>
+      <p id="ok">Tu solicitud fue enviada correctamente</p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p><strong>Colegio MEZE</strong></p>
+  <p>Educación en Línea © 2026</p>
+</footer>
+
+<script>
+window.addEventListener("scroll",()=>{
+ const h=document.documentElement;
+ document.getElementById("progress").style.width=
+ (h.scrollTop/(h.scrollHeight-h.clientHeight))*100+"%";
+});
+
+document.querySelector(".form").addEventListener("submit",e=>{
+ e.preventDefault();
+ document.getElementById("ok").style.display="block";
+ e.target.reset();
+});
+
+function abrirCitas(){
+ const citas=document.querySelector(".citas-overlay");
+ citas.style.display="block";
+ setTimeout(()=>citas.classList.add("activa"),10);
+ window.scrollTo(0,0);
+}
+
+function cerrarCitas(){
+ const citas=document.querySelector(".citas-overlay");
+ citas.classList.remove("activa");
+ setTimeout(()=>citas.style.display="none",400);
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ const btn=document.querySelector(".btn-theme");
+ btn.textContent=document.body.classList.contains("dark")?"☀️":"🌙";
+}
+</script>
+
+</body>
+</html>
